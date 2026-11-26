@@ -1,0 +1,30 @@
+:host ::ng-deep .tarjeta-registro {
+  width: 640px;
+  max-width: 100%;
+  border-radius: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.volver {
+  text-align: center;
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.volver a {
+  color: var(--color-principal);
+  font-weight: bold;
+  text-decoration: none;
+}

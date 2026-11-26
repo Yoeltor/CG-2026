@@ -1,0 +1,38 @@
+<div class="pantalla-centro">
+  <p-card styleClass="tarjeta-login">
+    <div class="logo">
+      <i class="pi pi-heart-fill"></i>
+      <h1>Hospital San Juan</h1>
+      <p>Inicia sesión para continuar</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="iniciarSesion()">
+      <div class="campo">
+        <label for="identificacion">Número de identificación</label>
+        <input pInputText id="identificacion" formControlName="identificacion" placeholder="Ej: 1085123456" />
+        @if (form.get('identificacion')?.touched && form.get('identificacion')?.invalid) {
+          <small class="error">Ingresa tu identificación (solo números)</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <p-password inputId="contrasena" formControlName="contrasena" [feedback]="false" [toggleMask]="true"
+          styleClass="w-full" inputStyleClass="w-full" placeholder="Tu contraseña" />
+        @if (form.get('contrasena')?.touched && form.get('contrasena')?.invalid) {
+          <small class="error">Ingresa tu contraseña</small>
+        }
+      </div>
+
+      @if (mensajeError) {
+        <p-message severity="error" [text]="mensajeError" styleClass="w-full mensaje" />
+      }
+
+      <p-button type="submit" label="Ingresar" icon="pi pi-sign-in" styleClass="w-full" [loading]="cargando" />
+    </form>
+
+    <p class="registro">
+      ¿No tienes cuenta? <a routerLink="/registro">Regístrate aquí</a>
+    </p>
+  </p-card>
+</div>

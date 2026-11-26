@@ -1,0 +1,26 @@
+:host ::ng-deep .tarjeta-login {
+  width: 380px;
+  max-width: 100%;
+  border-radius: 14px;
+}
+
+:host ::ng-deep .mensaje {
+  margin-bottom: 14px;
+}
+
+.registro {
+  text-align: center;
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.registro a {
+  color: var(--color-principal);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.registro a:hover {
+  text-decoration: underline;
+}

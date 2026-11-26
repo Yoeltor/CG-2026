@@ -1,0 +1,71 @@
+<p-toast />
+
+<div class="pantalla-centro">
+  <p-card styleClass="tarjeta-registro">
+    <div class="logo">
+      <i class="pi pi-user-plus"></i>
+      <h1>Registro de usuario</h1>
+      <p>Completa tus datos para crear la cuenta</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+      <div class="grid">
+        <div class="campo">
+          <label for="identificacion">Identificación *</label>
+          <input pInputText id="identificacion" formControlName="identificacion" />
+          @if (invalido('identificacion')) { <small class="error">Obligatorio, solo números</small> }
+        </div>
+
+        <div class="campo">
+          <label for="cargo">Cargo *</label>
+          <p-select inputId="cargo" formControlName="cargo" [options]="cargos" placeholder="Selecciona un cargo" styleClass="w-full" />
+          @if (invalido('cargo')) { <small class="error">Selecciona un cargo</small> }
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre *</label>
+          <input pInputText id="nombre" formControlName="nombre" />
+          @if (invalido('nombre')) { <small class="error">El nombre es obligatorio</small> }
+        </div>
+
+        <div class="campo">
+          <label for="apellido">Apellido *</label>
+          <input pInputText id="apellido" formControlName="apellido" />
+          @if (invalido('apellido')) { <small class="error">El apellido es obligatorio</small> }
+        </div>
+
+        <div class="campo">
+          <label for="email">Email *</label>
+          <input pInputText id="email" formControlName="email" placeholder="correo@ejemplo.com" />
+          @if (invalido('email')) { <small class="error">Ingresa un email válido</small> }
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input pInputText id="telefono" formControlName="telefono" />
+          @if (invalido('telefono')) { <small class="error">Solo números</small> }
+        </div>
+
+        <div class="campo">
+          <label for="nombre_usuario">Nombre de usuario *</label>
+          <input pInputText id="nombre_usuario" formControlName="nombre_usuario" />
+          @if (invalido('nombre_usuario')) { <small class="error">Mínimo 3 caracteres</small> }
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña *</label>
+          <p-password inputId="contrasena" formControlName="contrasena" [toggleMask]="true"
+            promptLabel="Escribe una contraseña" weakLabel="Débil" mediumLabel="Media" strongLabel="Fuerte"
+            styleClass="w-full" inputStyleClass="w-full" />
+          @if (invalido('contrasena')) { <small class="error">Mínimo 4 caracteres</small> }
+        </div>
+      </div>
+
+      <p-button type="submit" label="Registrarme" icon="pi pi-check" styleClass="w-full" [loading]="cargando" />
+    </form>
+
+    <p class="volver">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </p-card>
+</div>

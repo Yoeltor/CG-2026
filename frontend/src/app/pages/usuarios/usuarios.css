@@ -1,0 +1,91 @@
+.barra {
+  background-color: var(--color-principal);
+  color: white;
+  padding: 12px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.titulo h2 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.titulo p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.buscador {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.acciones {
+  white-space: nowrap;
+}
+
+.vacio {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}

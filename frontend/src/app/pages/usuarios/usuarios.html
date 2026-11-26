@@ -1,0 +1,142 @@
+<p-toast />
+<p-confirmdialog />
+
+<header class="barra">
+  <div class="marca">
+    <i class="pi pi-heart-fill"></i>
+    <span>Hospital San Juan</span>
+  </div>
+  <div class="sesion">
+    <span><i class="pi pi-user"></i> {{ sesion?.nombre }} {{ sesion?.apellido }}</span>
+    <p-button label="Cerrar sesión" icon="pi pi-sign-out" severity="secondary" size="small" (onClick)="cerrarSesion()" />
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="titulo">
+    <div>
+      <h2>Gestión de usuarios</h2>
+      <p>Crea, edita, activa o desactiva las cuentas del sistema</p>
+    </div>
+    <p-button label="Nuevo usuario" icon="pi pi-plus" (onClick)="nuevo()" />
+  </div>
+
+  <div class="tarjeta">
+    <p-table #dt [value]="usuarios" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]"
+      [globalFilterFields]="['identificacion', 'nombre', 'apellido', 'email', 'cargo', 'nombre_usuario']"
+      [tableStyle]="{ 'min-width': '60rem' }">
+
+      <ng-template #caption>
+        <div class="buscador">
+          <p-iconfield>
+            <p-inputicon styleClass="pi pi-search" />
+            <input pInputText type="text" placeholder="Buscar usuario..." (input)="dt.filterGlobal($any($event.target).value, 'contains')" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="identificacion">Identificación <p-sortIcon field="identificacion" /></th>
+          <th pSortableColumn="nombre">Nombre <p-sortIcon field="nombre" /></th>
+          <th>Email</th>
+          <th pSortableColumn="cargo">Cargo <p-sortIcon field="cargo" /></th>
+          <th>Teléfono</th>
+          <th>Usuario</th>
+          <th pSortableColumn="estado">Estado <p-sortIcon field="estado" /></th>
+          <th style="width: 10rem">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-u>
+        <tr>
+          <td>{{ u.identificacion }}</td>
+          <td>{{ u.nombre }} {{ u.apellido }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.cargo }}</td>
+          <td>{{ u.telefono }}</td>
+          <td>{{ u.nombre_usuario }}</td>
+          <td>
+            <p-tag [value]="u.estado" [severity]="u.estado === 'Activado' ? 'success' : 'danger'" />
+          </td>
+          <td class="acciones">
+            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" pTooltip="Editar" (onClick)="editar(u)" />
+            <p-button [icon]="u.estado === 'Activado' ? 'pi pi-lock' : 'pi pi-lock-open'" [rounded]="true" [text]="true"
+              [severity]="u.estado === 'Activado' ? 'warn' : 'success'"
+              [pTooltip]="u.estado === 'Activado' ? 'Desactivar' : 'Activar'"
+              [disabled]="esMiUsuario(u)" (onClick)="cambiarEstado(u)" />
+            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Eliminar"
+              [disabled]="esMiUsuario(u)" (onClick)="eliminar(u)" />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="8" class="vacio">No hay usuarios registrados</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</main>
+
+<p-dialog [(visible)]="mostrarDialogo" [header]="idEditando ? 'Editar usuario' : 'Nuevo usuario'" [modal]="true"
+  [style]="{ width: '40rem' }" [breakpoints]="{ '640px': '95vw' }">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="grid">
+      <div class="campo">
+        <label for="d-identificacion">Identificación *</label>
+        <input pInputText id="d-identificacion" formControlName="identificacion" />
+        @if (invalido('identificacion')) { <small class="error">Obligatorio, solo números</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-cargo">Cargo *</label>
+        <p-select inputId="d-cargo" formControlName="cargo" [options]="cargos" placeholder="Selecciona" styleClass="w-full" appendTo="body" />
+        @if (invalido('cargo')) { <small class="error">Selecciona un cargo</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-nombre">Nombre *</label>
+        <input pInputText id="d-nombre" formControlName="nombre" />
+        @if (invalido('nombre')) { <small class="error">Obligatorio</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-apellido">Apellido *</label>
+        <input pInputText id="d-apellido" formControlName="apellido" />
+        @if (invalido('apellido')) { <small class="error">Obligatorio</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-email">Email *</label>
+        <input pInputText id="d-email" formControlName="email" />
+        @if (invalido('email')) { <small class="error">Email no válido</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-telefono">Teléfono</label>
+        <input pInputText id="d-telefono" formControlName="telefono" />
+        @if (invalido('telefono')) { <small class="error">Solo números</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-usuario">Nombre de usuario *</label>
+        <input pInputText id="d-usuario" formControlName="nombre_usuario" />
+        @if (invalido('nombre_usuario')) { <small class="error">Mínimo 3 caracteres</small> }
+      </div>
+
+      <div class="campo">
+        <label for="d-contrasena">{{ idEditando ? 'Nueva contraseña (opcional)' : 'Contraseña *' }}</label>
+        <p-password inputId="d-contrasena" formControlName="contrasena" [feedback]="false" [toggleMask]="true"
+          styleClass="w-full" inputStyleClass="w-full" appendTo="body" />
+        @if (invalido('contrasena')) { <small class="error">Mínimo 4 caracteres</small> }
+      </div>
+    </div>
+
+    <div class="botones">
+      <p-button label="Cancelar" severity="secondary" [text]="true" (onClick)="mostrarDialogo = false" />
+      <p-button type="submit" [label]="idEditando ? 'Actualizar' : 'Guardar'" icon="pi pi-save" />
+    </div>
+  </form>
+</p-dialog>
